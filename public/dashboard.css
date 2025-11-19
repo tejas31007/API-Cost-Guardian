@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f7f7f7;
+    margin: 0;
+    color: #333;
+}
+
+.container {
+    max-width: 900px;
+    margin: 2em auto;
+    padding: 2.5rem;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e8e8e8;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+h1, h2 { color: #222; font-weight: 600; }
+h1 { margin: 0; font-size: 2rem; }
+h2 { margin-top: 2rem; }
+
+#logout-button {
+    background-color: #f0f0f0; color: #333; border: 1px solid #ddd; padding: 0.6em 1.2em;
+    border-radius: 8px; cursor: pointer; font-weight: 500; transition: background-color 0.2s, box-shadow 0.2s;
+}
+#logout-button:hover { background-color: #e0e0e0; border-color: #ccc; }
+
+form { margin: 1.5em 0 2.5em 0; display: flex; gap: 1em; align-items: center; }
+form input { flex-grow: 1; padding: 1rem; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
+form input:focus { outline: none; border-color: #333; box-shadow: 0 0 0 3px rgba(51, 51, 51, 0.1); }
+form button {
+    background-color: #333; color: white; border: none; padding: 1rem 1.5rem; border-radius: 8px;
+    cursor: pointer; font-weight: 500; font-size: 1rem; transition: background-color 0.2s;
+}
+form button:hover { background-color: #000; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 1em; }
+th, td { padding: 1.25em 1em; text-align: left; border-bottom: 1px solid #eee; }
+th { background-color: #f9f9f9; font-weight: 500; color: #666; }
+
+#projects-table tbody tr { cursor: pointer; transition: background-color 0.2s; }
+#projects-table tbody tr:hover { background-color: #f5f5f5; }
+
+td input { width: 100%; background: #f0f0f0; border: 1px solid #ddd; padding: 0.5em; border-radius: 4px; font-family: monospace; cursor: pointer; }
+.subtitle { color: #666; margin-top: -0.5em; margin-bottom: 1.5em; }
+.hidden { display: none; }
+
+#logs-container { margin-top: 3em; border-top: 1px solid #eee; padding-top: 1em; }
+
+/* --- NEW STYLES --- */
+.checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0 1em;
+}
+.checkbox-wrapper label {
+    color: #666;
+    white-space: nowrap; /* Prevents the text from wrapping */
+    cursor: pointer;
+}

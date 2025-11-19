@@ -1,0 +1,55 @@
+###
+# API Test Workflow
+# Run the requests below in order from 1 to 5.
+###
+
+# -- Variables (Set automatically by the requests below) --
+@hostname = http://localhost:3000
+@token = {{login.response.body.token}}
+@projectId = {{createProject.response.body._id}}
+
+
+### Step 1: Create your user (run this only once)
+POST {{hostname}}/api/users/register
+Content-Type: application/json
+
+{
+    "name": "Tejal",
+    "email": "tejal@example.com",
+    "password": "password123"
+}
+
+
+### Step 2: Login to get your session token
+# @name login
+POST {{hostname}}/api/users/login
+Content-Type: application/json
+
+{
+    "email": "tejal@example.com",
+    "password": "password123"
+}
+
+
+### Step 3: Create a project with a low budget and rate limit
+# @name createProject
+POST {{hostname}}/api/projects
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "Full Feature Test",
+    "apiKey": "a5e3d4e7681c650a401adf5b13e14044",
+    "budget": 0.002,
+    "rateLimit": 5 
+}
+
+
+### Step 4: Use the proxy to make requests (run this repeatedly to test)
+GET {{hostname}}/proxy/{{projectId}}/weather?q=Kolhapur
+Authorization: Bearer {{token}}
+
+
+### Step 5: Check the logs for your project
+GET {{hostname}}/api/projects/{{projectId}}/logs
+Authorization: Bearer {{token}}
